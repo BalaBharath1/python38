@@ -1,0 +1,49 @@
+# 6. Sieve of Eratosthenes
+def sieve(n):
+    prime = [True]*(n+1)
+    p = 2
+    while p*p <= n:
+        if prime[p]:
+            for i in range(p*p, n+1, p):
+                prime[i] = False
+        p += 1
+    return [i for i in range(2, n+1) if prime[i]]
+
+# 7. Dijkstra's Algorithm
+import heapq
+def dijkstra(graph, start):
+    q = [(0, start)]
+    dist = {start: 0}
+    while q:
+        cost, node = heapq.heappop(q)
+        for neighbor, weight in graph[node]:
+            new_cost = cost + weight
+            if neighbor not in dist or new_cost < dist[neighbor]:
+                dist[neighbor] = new_cost
+                heapq.heappush(q, (new_cost, neighbor))
+    return dist
+
+# 8. Knapsack Problem (0/1)
+def knapsack(weights, values, W):
+    n = len(weights)
+    dp = [[0]*(W+1) for _ in range(n+1)]
+    for i in range(n):
+        for w in range(W+1):
+            if weights[i] <= w:
+                dp[i+1][w] = max(dp[i][w], dp[i][w-weights[i]] + values[i])
+            else:
+                dp[i+1][w] = dp[i][w]
+    return dp[n][W]
+
+# 9. Matrix Multiplication
+def mat_mult(A, B):
+    return [[sum(a*b for a, b in zip(A_row, B_col)) for B_col in zip(*B)] for A_row in A]
+
+# 10. Fast Exponentiation
+def fast_pow(x, n):
+    result = 1
+    while n:
+        if n % 2: result *= x
+        x *= x
+        n //= 2
+    return result
